@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: #04100c;
+  --foreground: #f6f1e8;
+  --panel: rgba(6, 16, 12, 0.72);
+  --panel-strong: rgba(7, 18, 15, 0.88);
+  --line: rgba(255, 255, 255, 0.12);
+  --accent: #7ef2ad;
+  --warning: #ffd66b;
+  --danger: #ff8b77;
+  --muted: #a5b7b0;
+}
+
+@theme inline {
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  html {
+    background:
+      radial-gradient(circle at top left, rgba(126, 242, 173, 0.18), transparent 30%),
+      radial-gradient(circle at 85% 15%, rgba(134, 210, 255, 0.15), transparent 24%),
+      linear-gradient(180deg, #020906 0%, #04100c 35%, #061511 100%);
+  }
+
+  * {
+    @apply border-white/10;
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply min-h-screen text-[var(--foreground)] antialiased;
+    background: transparent;
+  }
+
+  ::selection {
+    background: rgba(126, 242, 173, 0.28);
+    color: #f8fff9;
+  }
+}
+
+.aurora-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  background:
+    linear-gradient(135deg, rgba(126, 242, 173, 0.12), transparent 28%),
+    radial-gradient(circle at center, transparent 0%, rgba(2, 7, 5, 0.36) 72%);
+  pointer-events: none;
+}
+
+@layer components {
+  .glass-panel {
+    @apply rounded-[28px] border border-white/10 bg-black/35 shadow-[0_24px_100px_rgba(0,0,0,0.35)] backdrop-blur-xl;
+  }
+
+  .field-label {
+    @apply mb-2 block text-xs font-medium uppercase tracking-[0.24em] text-[var(--muted)];
+  }
+
+  .field-input {
+    @apply w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/35 focus:border-[var(--accent)] focus:bg-white/8;
+  }
+
+  .field-select {
+    @apply w-full rounded-2xl border border-white/10 bg-[rgba(7,18,15,0.88)] px-4 py-3 text-sm text-white outline-none transition focus:border-[var(--accent)];
+  }
+
+  .field-textarea {
+    @apply min-h-28 w-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white outline-none transition placeholder:text-white/35 focus:border-[var(--accent)] focus:bg-white/8;
+  }
+
+  .metric-card {
+    @apply rounded-[24px] border border-white/8 bg-white/6 p-5 backdrop-blur-md;
+  }
+
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-[0.28em] text-[var(--accent)];
+  }
+}
