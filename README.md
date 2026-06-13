@@ -91,6 +91,3 @@ PulseGrid is built with a role-based architecture, offering specialized dashboar
 
 ---
 
-## 🔒 License
-
-This project is licensed under the MIT License.
